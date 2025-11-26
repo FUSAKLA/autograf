@@ -6,6 +6,7 @@ import (
 
 	"github.com/alecthomas/kong"
 	"github.com/sirupsen/logrus"
+	"github.com/google/uuid"
 )
 
 var (
@@ -48,6 +49,7 @@ type Command struct {
 	GrafanaURL           string `help:"URL of Grafana to upload the dashboard to, if not specified, dashboard JSON is printed to stdout"`
 	GrafanaFolder        string `help:"Name of target Grafana folder"`
 	GrafanaDashboardName string `help:"Name of the Grafana dashboard"`
+	GrafanaDashboardUid  string `help:"UID of the Grafana dashboard"`
 	GrafanaDataSource    string `help:"Name of the Grafana datasource to use"`
 
 	OpenBrowser bool `help:"Open the Grafana dashboard automatically in browser"`
@@ -75,6 +77,12 @@ func (c *Command) updateFromConfig(conf config) {
 		c.GrafanaDashboardName = conf.GrafanaDashboardName
 		if c.GrafanaDashboardName == "" {
 			c.GrafanaDashboardName = "Autograf dashboard"
+		}
+	}
+	if c.GrafanaDashboardUid == "" {
+		c.GrafanaDashboardUid = conf.GrafanaDashboardUid
+		if c.GrafanaDashboardUid == "" {
+			c.GrafanaDashboardUid = uuid.New().String()
 		}
 	}
 	if c.GrafanaDataSource == "" {

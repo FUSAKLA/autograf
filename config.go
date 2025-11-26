@@ -18,6 +18,7 @@ type config struct {
 	GrafanaToken         string   `json:"grafana_token,omitempty"`
 	GrafanaFolder        string   `json:"grafana_folder,omitempty"`
 	GrafanaDashboardName string   `json:"grafana_dashboard_name,omitempty"`
+	GrafanaDashboardUid  string   `json:"grafana_dashboard_uid,omitempty"`
 	GrafanaDataSource    string   `json:"grafana_datasource,omitempty"`
 	GrafanaVariables     []string `json:"grafana_variables,omitempty"`
 

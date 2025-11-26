@@ -81,7 +81,7 @@ func (r *Command) Run(ctx *Context) error {
 		return err
 	}
 	pseudoDashboard := generator.NewPseudoDashboardFromMetrics(metrics)
-	grafanaDashboard := grafana.NewDashboard(strings.TrimSpace(r.GrafanaDashboardName), strings.TrimSpace(r.GrafanaDataSource), strings.TrimSpace(r.Selector), r.GrafanaVariables, pseudoDashboard)
+	grafanaDashboard := grafana.NewDashboard(strings.TrimSpace(r.GrafanaDashboardName), strings.TrimSpace(r.GrafanaDashboardUid), strings.TrimSpace(r.GrafanaDataSource), strings.TrimSpace(r.Selector), r.GrafanaVariables, pseudoDashboard)
 	if grafanaDashboard == nil {
 		return fmt.Errorf("error creating Grafana dashboard")
 	}

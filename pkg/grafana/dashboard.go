@@ -74,13 +74,14 @@ func labelVariable(datasource dashboard.DataSourceRef, selector, name string) *d
 		Refresh(dashboard.VariableRefreshOnTimeRangeChanged)
 }
 
-func NewDashboard(name, datasourceID, selector string, filterVariables []string, pseudoDashboard generator.PseudoDashboard) *dashboard.DashboardBuilder {
+func NewDashboard(name, uid, datasourceID, selector string, filterVariables []string, pseudoDashboard generator.PseudoDashboard) *dashboard.DashboardBuilder {
 	board := dashboard.NewDashboardBuilder(name).
 		Refresh("1m").
 		Tooltip(dashboard.DashboardCursorSyncCrosshair).
 		Tags([]string{"autograf", "generated"}).
 		Time("now-1h", "now").
 		Timezone("browser").
+		Uid(uid).
 		WithVariable(
 			dashboard.NewDatasourceVariableBuilder("datasource").
 				Label("Datasource").

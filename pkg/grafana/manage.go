@@ -61,7 +61,7 @@ func (c *client) EnsureFolder(name string) (string, error) {
 }
 
 func (c *client) UpsertDashboard(folderUid string, dashboard dashboard.Dashboard) (string, error) {
-	dashboard.Uid = cog.ToPtr(slug.Make(*dashboard.Title))
+	dashboard.Uid = cog.ToPtr(slug.Make(*dashboard.Uid))
 	resp, err := c.grafanaCli.Dashboards.PostDashboard(&models.SaveDashboardCommand{
 		FolderUID: folderUid,
 		Overwrite: true,
